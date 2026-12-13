@@ -81,6 +81,9 @@ Keep reads directly in the handler body through the Context identifier (`c.req.q
 
 Field-query getters do not replace the typed object contract for generation. Avoid hiding request reads inside wrappers.
 
+Keep request parsing in the handler and pass parsed values to a
+[domain service](service.md). GenAPI scans handler bodies, not service methods.
+
 ## Response contracts
 
 The stage extracts JSON payloads from TypedResponse returned by `c.json(...)`, including async handlers. Broad `Handler`/`Response` return annotations can erase the payload contract; preserve inference.

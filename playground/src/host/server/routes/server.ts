@@ -3,5 +3,5 @@ import { getServerContext } from 'dsh-hono/utils'
 
 export default function serverInfo(c: Context): TypedResponse<{ port: number }, 200, 'json'> {
   const ctx = getServerContext(c)
-  return c.json({ port: ctx.webServer.port })
+  return c.json({ port: ctx.webServer.port ?? 0 })
 }

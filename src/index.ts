@@ -8,12 +8,13 @@ import { ServerResponse } from 'node:http'
 import { getRequestListener } from '@hono/node-server'
 import { Hono } from 'hono'
 
-/** 每次激活的 Cordis 服务实例，供请求上下文访问。 */
+/** Cordis context and options for one server activation. */
 export interface HostServiceInstance<Options = undefined> {
   context: Context
   options: Options
 }
 
+/** Callable host service; each activation registers routes and returns a disposer. */
 export type HostService<Options = undefined> = (undefined extends Options
   ? (ctx: Context, options?: Options) => () => void
   : (ctx: Context, options: Options) => () => void) & {
@@ -26,9 +27,10 @@ declare module 'hono' {
   }
 }
 
+/** Match the start of a dynamic route segment. */
 const DYNAMIC_ROUTE_RE = /\/[^/]*[:*({]/
 
-/** 将原生 Hono 路由注册到宿主 WebServer，不另起 HTTP server。 */
+/** Define a Hono route service that registers on the host WebServer and returns a disposer per activation. */
 export function defineWebServer<Options = undefined>(setup: (app: Hono) => void | Hono): HostService<Options> {
   if (typeof setup !== 'function')
     throw new TypeError('dsh-hono: defineWebServer requires a setup callback')
@@ -120,8 +122,12 @@ export function defineWebServer<Options = undefined>(setup: (app: Hono) => void 
         if (notFound)
           routedApp.notFound(notFound)
         const handler = getRequestListener(routedApp.fetch, { overrideGlobalObjects: false })
+        // Hosts default named routes to required admission since DSH 0.2.3.
+        // dsh-hono holds no credential policy, so it keeps the pre-upgrade public
+        // behavior; the host's connection source checks still apply.
         const unregister = webServer.register({
           ...route,
+          auth: 'anonymous',
           handler: async (req, res) => {
             const method = req.method ?? 'GET'
             // Hono handles HEAD through GET, even for app.on('HEAD', ...).
@@ -150,7 +156,7 @@ export function defineWebServer<Options = undefined>(setup: (app: Hono) => void 
   return server
 }
 
-/** 宿主压缩包装的 end 不转发 callback；保留 Node 响应完成回调的契约。 */
+/** Preserve the Node response completion callback that host compression drops. */
 function patchResponseEnd(res: ServerResponse): void {
   const originalEnd = res.end
   res.end = function (chunk?: string | Uint8Array | (() => void), encoding?: BufferEncoding | (() => void), callback?: () => void) {

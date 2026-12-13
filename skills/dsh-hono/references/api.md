@@ -4,7 +4,7 @@
 
 - `defineWebServer`, `HostService`, `HostServiceInstance` from `dsh-hono`.
 - Native `Hono`, `Context`, middleware from `hono` and official subpaths.
-- `getServerContext`, `getServerOptions` from `dsh-hono/utils`.
+- `defineService`, `getServerContext`, `getServerOptions` from `dsh-hono/utils`.
 - `original` from `dsh-hono/genapi`.
 
 ## `defineWebServer<Options>(setup)`
@@ -38,6 +38,11 @@ export function apply(ctx: Context): void {
 ```
 
 The effect disposer removes this activation's registrations. Failure rolls back only this activation. `server.__host_instance` points to the most recent successful activation: disposing an older one leaves a newer one intact; disposing the current one does not restore earlier instances.
+
+Routes register with `auth: 'anonymous'`. DSH 0.3.0-rc.1 defaults named routes to
+`auth: 'required'`, and dsh-hono holds no credential policy, so it keeps the
+anonymous registration. The host's connection checks still apply; authorization
+stays with the plugin's own Hono middleware.
 
 ## Native routing
 
@@ -73,6 +78,13 @@ Do not supply Node `(req, res)` callbacks or start an adapter server. The offici
 
 Runtime routing is broader than GenAPI's static subset: mounted children and multiple-handler routes are not generated client contracts.
 
+## `defineService(service)`
+
+Import from `dsh-hono/utils`. TypeScript checks that every member is a function
+and preserves each method's signature. The helper returns the same object; it
+does not register a Cordis service, bind a context, or validate at runtime.
+See [Domain services](service.md) for the route and tool example.
+
 ## Context helpers
 
 ```ts
@@ -88,4 +100,4 @@ Helpers accept an active service or its native Hono Context. Unrelated Contexts 
 
 ## Security
 
-Request generics/assertions do not validate input. Validate fields, handle invalid JSON and configure authentication/authorization/body limits for sensitive routes. Reuse native middleware such as `hono/body-limit` where applicable.
+Request generics/assertions do not validate input. Validate fields, handle invalid JSON and configure authentication/authorization/body limits for sensitive routes. DSH 0.3.0-rc.1 route admission defaults to `required`, but dsh-hono registers anonymously, so the plugin's own middleware is the trust boundary. Reuse native middleware such as `hono/body-limit` where applicable.
