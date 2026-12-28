@@ -17,12 +17,12 @@
 pnpm add dsh-hono hono@4.13.13
 ```
 
-> Requires DSH 0.3.0-rc.1 or later. Hono is pinned to **4.13.13**, with the official `@hono/node-server` adapter used internally. The host must provide `webServer` before the plugin activates.
+> Requires DSH 0.4.0-rc.1 or later (0.4.x). Hono is pinned to **4.13.13**, with the official `@hono/node-server` adapter used internally. The host must provide `webServer` before the plugin activates.
 
 <details>
 <summary>Are you an AI?</summary>
 
-Run <code>npx skills add omdsh-dev/dsh-hono --skill dsh-hono -y</code> to install the skill. Ask your owner which agents need to be supported and use <code>--agent</code> to avoid installing unnecessary agent directories.
+Run <code>npx skills add undsh/dsh-hono --skill dsh-hono -y</code> to install the skill. Ask your owner which agents need to be supported and use <code>--agent</code> to avoid installing unnecessary agent directories.
 
 </details>
 
@@ -306,9 +306,9 @@ MIT. The original license and attribution are retained.
 [npm-downloads-href]: https://npmjs.com/package/dsh-hono
 [bundle-src]: https://img.shields.io/bundlephobia/minzip/dsh-hono?style=flat&colorA=080f12&colorB=1fa669&label=minzip
 [bundle-href]: https://bundlephobia.com/result?p=dsh-hono
-[license-src]: https://img.shields.io/github/license/omdsh-dev/dsh-hono.svg?style=flat&colorA=080f12&colorB=1fa669
-[license-href]: https://github.com/omdsh-dev/dsh-hono/blob/main/LICENSE.md
+[license-src]: https://img.shields.io/github/license/undsh/dsh-hono.svg?style=flat&colorA=080f12&colorB=1fa669
+[license-href]: https://github.com/undsh/dsh-hono/blob/main/LICENSE.md
 [jsdocs-src]: https://img.shields.io/badge/jsdocs-reference-080f12?style=flat&colorA=080f12&colorB=1fa669
 [jsdocs-href]: https://www.jsdocs.io/package/dsh-hono
-[coverage-src]: https://codecov.io/gh/omdsh-dev/dsh-hono/graph/badge.svg
-[coverage-href]: https://codecov.io/gh/omdsh-dev/dsh-hono
+[coverage-src]: https://codecov.io/gh/undsh/dsh-hono/graph/badge.svg
+[coverage-href]: https://codecov.io/gh/undsh/dsh-hono

@@ -2,7 +2,7 @@
 name: dsh-hono
 description: Build or review DeepSeek Harness plugin routes with Hono and Cordis. Use for defineWebServer, getServerContext, getServerOptions, sharing domain logic with defineService, or generating typed clients with dsh-hono/genapi.
 license: MIT
-compatibility: Requires Node.js, pnpm, Hono 4.13.13 and a DSH 0.3.0-rc.1 host providing webServer.
+compatibility: Requires Node.js, pnpm, Hono 4.13.13 and a DSH 0.4.0-rc.1+ (0.4.x) host providing webServer.
 metadata:
   author: hairyf
   version: "0.0.0"

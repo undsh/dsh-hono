@@ -39,7 +39,7 @@ export function apply(ctx: Context): void {
 
 The effect disposer removes this activation's registrations. Failure rolls back only this activation. `server.__host_instance` points to the most recent successful activation: disposing an older one leaves a newer one intact; disposing the current one does not restore earlier instances.
 
-Routes register with `auth: 'anonymous'`. DSH 0.3.0-rc.1 defaults named routes to
+Routes register with `auth: 'anonymous'`. DSH 0.4.0-rc.1 defaults named routes to
 `auth: 'required'`, and dsh-hono holds no credential policy, so it keeps the
 anonymous registration. The host's connection checks still apply; authorization
 stays with the plugin's own Hono middleware.
@@ -100,4 +100,4 @@ Helpers accept an active service or its native Hono Context. Unrelated Contexts 
 
 ## Security
 
-Request generics/assertions do not validate input. Validate fields, handle invalid JSON and configure authentication/authorization/body limits for sensitive routes. DSH 0.3.0-rc.1 route admission defaults to `required`, but dsh-hono registers anonymously, so the plugin's own middleware is the trust boundary. Reuse native middleware such as `hono/body-limit` where applicable.
+Request generics/assertions do not validate input. Validate fields, handle invalid JSON and configure authentication/authorization/body limits for sensitive routes. DSH 0.4.0-rc.1 route admission defaults to `required`, but dsh-hono registers anonymously, so the plugin's own middleware is the trust boundary. Reuse native middleware such as `hono/body-limit` where applicable.
