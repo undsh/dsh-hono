@@ -17,12 +17,12 @@
 pnpm add dsh-hono hono@4.13.13
 ```
 
-> 需要 DSH 0.3.0-rc.1 及以上。Hono 固定为 **4.13.13**，内部使用官方 `@hono/node-server` 适配器；插件激活前，宿主必须提供 `webServer`。
+> 需要 DSH 0.4.0-rc.1 及以上（0.4.x）。Hono 固定为 **4.13.13**，内部使用官方 `@hono/node-server` 适配器；插件激活前，宿主必须提供 `webServer`。
 
 <details>
 <summary>Are you an AI?</summary>
 
-可运行 <code>npx skills add omdsh-dev/dsh-hono --skill dsh-hono -y</code> 安装技能。请先询问使用者需要支持哪些 Agent，通过 <code>--agent</code> 避免安装不需要的代理目录。
+可运行 <code>npx skills add undsh/dsh-hono --skill dsh-hono -y</code> 安装技能。请先询问使用者需要支持哪些 Agent，通过 <code>--agent</code> 避免安装不需要的代理目录。
 
 </details>
 
@@ -306,9 +306,9 @@ MIT。保留原许可与署名。
 [npm-downloads-href]: https://npmjs.com/package/dsh-hono
 [bundle-src]: https://img.shields.io/bundlephobia/minzip/dsh-hono?style=flat&colorA=080f12&colorB=1fa669&label=minzip
 [bundle-href]: https://bundlephobia.com/result?p=dsh-hono
-[license-src]: https://img.shields.io/github/license/omdsh-dev/dsh-hono.svg?style=flat&colorA=080f12&colorB=1fa669
-[license-href]: https://github.com/omdsh-dev/dsh-hono/blob/main/LICENSE.md
+[license-src]: https://img.shields.io/github/license/undsh/dsh-hono.svg?style=flat&colorA=080f12&colorB=1fa669
+[license-href]: https://github.com/undsh/dsh-hono/blob/main/LICENSE.md
 [jsdocs-src]: https://img.shields.io/badge/jsdocs-reference-080f12?style=flat&colorA=080f12&colorB=1fa669
 [jsdocs-href]: https://www.jsdocs.io/package/dsh-hono
-[coverage-src]: https://codecov.io/gh/omdsh-dev/dsh-hono/graph/badge.svg
-[coverage-href]: https://codecov.io/gh/omdsh-dev/dsh-hono
+[coverage-src]: https://codecov.io/gh/undsh/dsh-hono/graph/badge.svg
+[coverage-href]: https://codecov.io/gh/undsh/dsh-hono

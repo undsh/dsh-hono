@@ -2,16 +2,16 @@ import { Context } from '@deepseek-ai/cordis'
 import { WebServer } from '@deepseek-ai/dsh-host-webserver'
 import { expect, it, vi } from 'vitest'
 import { getApiEchoChannel, getApiHealth, getApiServer, postApiEchoChannel } from '../playground/src/client/apis'
-import { server } from '../playground/src/host/server'
+import * as playground from '../playground/src/index'
 
 it('runs the generated client against the native Hono playground through the host', async () => {
   const ctx = new Context()
   const nativeFetch = globalThis.fetch
-  let dispose: (() => void) | undefined
+  let fiber: { dispose: () => Promise<void> } | undefined
   try {
     await ctx.plugin(WebServer, { host: '127.0.0.1', port: 0 })
     const base = `http://127.0.0.1:${ctx.webServer.port}`
-    dispose = server(ctx, { startedAt: Date.now() - 1000 })
+    fiber = await ctx.plugin(playground)
     vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => nativeFetch(typeof input === 'string' ? new URL(input, base) : input, init))
     expect(await getApiHealth()).toMatchObject({ status: 'ok' })
     expect(await getApiServer()).toEqual({ port: ctx.webServer.port })
@@ -37,12 +37,12 @@ it('runs the generated client against the native Hono playground through the hos
     const head = await nativeFetch(`${base}/api/health`, { method: 'HEAD' })
     expect(head.status).toBe(200)
     expect(await head.text()).toBe('')
-    dispose()
+    await fiber.dispose()
     expect((await nativeFetch(`${base}/api/health`)).status).toBe(404)
   }
   finally {
     vi.restoreAllMocks()
-    dispose?.()
+    await fiber?.dispose()
     await ctx.fiber.dispose()
   }
 })
